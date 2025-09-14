@@ -55,13 +55,9 @@ import { IncomingCallDialog } from "./components/IncomingCallDialog";
 import { CallInterface } from "./components/calling/CallInterface";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { NotificationPermissionRequest } from "./components/NotificationPermissionRequest";
-import PerformanceMonitor from "./components/PerformanceMonitor";
-import { addResourceHints, measureWebVitals } from "./utils/performance";
 import { ultraFastInit } from "./utils/ultraFast";
 import { ultraFastInit as ultraOptimizedInit } from "./utils/ultraOptimized";
 import { microInit } from "./utils/microOptimizations";
-import "./utils/performanceTest";
-import "./utils/ultraPerformanceTest";
 
 // Temporarily disabled globalErrorHandler to prevent infinite recursion
 // let globalErrorHandler: any = null;
@@ -208,8 +204,6 @@ function App() {
   // Initialize ultra-fast performance optimizations
   useEffect(() => {
     initVersionCheck();
-    addResourceHints();
-    measureWebVitals();
     ultraFastInit();
     ultraOptimizedInit();
     microInit();
@@ -224,7 +218,6 @@ function App() {
               <AppContent />
               <Toaster />
               <Sonner />
-              <PerformanceMonitor />
             </BrowserRouter>
           </TooltipProvider>
         </ThemeProvider>
