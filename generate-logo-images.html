@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate ConnectX Logo Images</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #1a1a2e;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        h1 {
+            background: linear-gradient(135deg, #3b82f6, #9333ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: linear-gradient(135deg, #3b82f6, #9333ea);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+        }
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+        }
+        #canvas {
+            display: none;
+        }
+        .preview {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+        }
+        .logo-display {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            background: linear-gradient(135deg, #3b82f6 0%, #9333ea 50%, #4f46e5 100%);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .logo-content {
+            color: white;
+            font-size: 48px;
+            position: relative;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 5px;
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Download ConnectX Logo</h1>
+        <p>Click the buttons below to download PNG and JPG versions directly to your desktop</p>
+        
+        <div class="preview">
+            <div class="logo-display">
+                <div class="logo-content" id="logoSvg">
+                    <!-- ConnectX Logo SVG will be rendered here -->
+                    <svg width="120" height="120" viewBox="0 0 120 120" fill="currentColor">
+                        <!-- Network nodes forming X -->
+                        <circle cx="25" cy="25" r="4" opacity="0.9"/>
+                        <circle cx="40" cy="40" r="3" opacity="0.8"/>
+                        <circle cx="60" cy="60" r="4" opacity="1"/>
+                        <circle cx="80" cy="80" r="3" opacity="0.8"/>
+                        <circle cx="95" cy="95" r="4" opacity="0.9"/>
+                        
+                        <circle cx="95" cy="25" r="4" opacity="0.9"/>
+                        <circle cx="80" cy="40" r="3" opacity="0.8"/>
+                        <circle cx="40" cy="80" r="3" opacity="0.8"/>
+                        <circle cx="25" cy="95" r="4" opacity="0.9"/>
+                        
+                        <!-- Connection lines -->
+                        <line x1="25" y1="25" x2="95" y2="95" stroke="currentColor" stroke-width="2" opacity="0.7"/>
+                        <line x1="95" y1="25" x2="25" y2="95" stroke="currentColor" stroke-width="2" opacity="0.7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        
+        <div class="download-section">
+            <button onclick="downloadPNG()" class="download-btn">
+                📥 Download PNG (512x512)
+            </button>
+            <button onclick="downloadJPG()" class="download-btn">
+                📥 Download JPG (512x512)
+            </button>
+            <button onclick="downloadLargePNG()" class="download-btn">
+                📥 Download Large PNG (1024x1024)
+            </button>
+            <button onclick="downloadLargeJPG()" class="download-btn">
+                📥 Download Large JPG (1024x1024)
+            </button>
+        </div>
+        
+        <div id="status" class="status" style="display:none;">
+            Files will be downloaded to your Downloads folder!
+        </div>
+        
+        <canvas id="canvas"></canvas>
+    </div>
+
+    <script>
+        function createLogo(size) {
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = size;
+            canvas.height = size;
+            
+            // Clear canvas
+            ctx.clearRect(0, 0, size, size);
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, size, size);
+            gradient.addColorStop(0, '#3B82F6');
+            gradient.addColorStop(0.5, '#9333EA');
+            gradient.addColorStop(1, '#4F46E5');
+            
+            // Draw rounded rectangle background
+            const radius = size * 0.2;
+            ctx.fillStyle = gradient;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, radius);
+            ctx.fill();
+            
+            // Add inner glow
+            const innerGradient = ctx.createLinearGradient(0, 0, size, size);
+            innerGradient.addColorStop(0, 'rgba(96, 165, 250, 0.2)');
+            innerGradient.addColorStop(1, 'rgba(168, 85, 247, 0.2)');
+            ctx.fillStyle = innerGradient;
+            ctx.beginPath();
+            ctx.roundRect(0, 0, size, size, radius);
+            ctx.fill();
+            
+            // Draw network nodes and lines
+            const center = size / 2;
+            const scale = size / 120;
+            
+            ctx.fillStyle = 'white';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.7)';
+            ctx.lineWidth = 2 * scale;
+            
+            // Node positions (scaled)
+            const nodes = [
+                {x: 25 * scale, y: 25 * scale, r: 4 * scale, opacity: 0.9},
+                {x: 40 * scale, y: 40 * scale, r: 3 * scale, opacity: 0.8},
+                {x: 60 * scale, y: 60 * scale, r: 4 * scale, opacity: 1},
+                {x: 80 * scale, y: 80 * scale, r: 3 * scale, opacity: 0.8},
+                {x: 95 * scale, y: 95 * scale, r: 4 * scale, opacity: 0.9},
+                {x: 95 * scale, y: 25 * scale, r: 4 * scale, opacity: 0.9},
+                {x: 80 * scale, y: 40 * scale, r: 3 * scale, opacity: 0.8},
+                {x: 40 * scale, y: 80 * scale, r: 3 * scale, opacity: 0.8},
+                {x: 25 * scale, y: 95 * scale, r: 4 * scale, opacity: 0.9}
+            ];
+            
+            // Draw connection lines first
+            ctx.globalAlpha = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(25 * scale, 25 * scale);
+            ctx.lineTo(95 * scale, 95 * scale);
+            ctx.moveTo(95 * scale, 25 * scale);
+            ctx.lineTo(25 * scale, 95 * scale);
+            ctx.stroke();
+            
+            // Draw nodes
+            nodes.forEach(node => {
+                ctx.globalAlpha = node.opacity;
+                ctx.beginPath();
+                ctx.arc(node.x, node.y, node.r, 0, 2 * Math.PI);
+                ctx.fill();
+            });
+            
+            ctx.globalAlpha = 1;
+            
+            return canvas;
+        }
+        
+        function downloadPNG() {
+            const canvas = createLogo(512);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'connectx-logo-512x512.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showStatus();
+            }, 'image/png');
+        }
+        
+        function downloadJPG() {
+            const canvas = createLogo(512);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'connectx-logo-512x512.jpg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showStatus();
+            }, 'image/jpeg', 0.95);
+        }
+        
+        function downloadLargePNG() {
+            const canvas = createLogo(1024);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'connectx-logo-1024x1024.png';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showStatus();
+            }, 'image/png');
+        }
+        
+        function downloadLargeJPG() {
+            const canvas = createLogo(1024);
+            canvas.toBlob(function(blob) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'connectx-logo-1024x1024.jpg';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showStatus();
+            }, 'image/jpeg', 0.95);
+        }
+        
+        function showStatus() {
+            const status = document.getElementById('status');
+            status.style.display = 'block';
+            setTimeout(() => {
+                status.style.display = 'none';
+            }, 3000);
+        }
+        
+        // Add roundRect polyfill for older browsers
+        if (!CanvasRenderingContext2D.prototype.roundRect) {
+            CanvasRenderingContext2D.prototype.roundRect = function (x, y, width, height, radius) {
+                this.beginPath();
+                this.moveTo(x + radius, y);
+                this.lineTo(x + width - radius, y);
+                this.quadraticCurveTo(x + width, y, x + width, y + radius);
+                this.lineTo(x + width, y + height - radius);
+                this.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+                this.lineTo(x + radius, y + height);
+                this.quadraticCurveTo(x, y + height, x, y + height - radius);
+                this.lineTo(x, y + radius);
+                this.quadraticCurveTo(x, y, x + radius, y);
+                this.closePath();
+            };
+        }
+    </script>
+</body>
+</html>

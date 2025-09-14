@@ -1,0 +1,308 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
+
+/* Feed page optimizations */
+.feed-container {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  contain: layout style;
+  will-change: contents;
+}
+
+.feed-container * {
+  box-sizing: border-box;
+}
+
+/* Performance optimizations for scrolling */
+.post-card, .thread-card {
+  contain: layout style paint;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Fix dropdown menu z-index issue */
+[role="menu"], [data-radix-popper-content-wrapper] {
+  z-index: 150 !important;
+}
+
+/* Video performance optimizations */
+video {
+  contain: layout style paint;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Optimize images */
+img {
+  contain: layout style paint;
+  will-change: transform;
+}
+
+/* Prevent form submissions and page refreshes */
+.feed-container button,
+.feed-container input,
+.feed-container textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Smooth transitions for interactions */
+.feed-container button {
+  transition: all 0.2s ease-in-out;
+  transform: translateZ(0);
+}
+
+.feed-container button:active {
+  transform: translateZ(0) scale(0.98);
+}
+
+/* Prevent text selection during interactions */
+.feed-container button:active,
+.feed-container button:focus {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Profile card dark mode optimizations */
+.profile-card {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.dark .profile-card {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+/* Enhanced text contrast for dark mode */
+.dark .profile-card h3,
+.dark .profile-card .profile-name {
+  color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dark .profile-card .profile-username {
+  color: #d1d5db !important;
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  /* Better touch targets */
+  .mobile-button {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 8px 12px !important;
+  }
+  
+  /* Improved spacing for mobile */
+  .feed-container {
+    padding: 0.5rem !important;
+  }
+  
+  /* Better card spacing on mobile */
+  .thread-card,
+  .post-card {
+    margin-bottom: 1rem !important;
+    border-radius: 12px !important;
+  }
+  
+  /* Optimized text sizes for mobile */
+  .mobile-text-sm {
+    font-size: 0.875rem !important;
+    line-height: 1.25rem !important;
+  }
+  
+  .mobile-text-xs {
+    font-size: 0.75rem !important;
+    line-height: 1rem !important;
+  }
+  
+  /* Better reaction button spacing */
+  .reaction-button {
+    min-width: 32px !important;
+    min-height: 32px !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  
+  /* Improved comment layout on mobile */
+  .comment-thread {
+    padding-left: 0.75rem !important;
+    margin-left: 0.5rem !important;
+  }
+  
+  /* Better mobile navigation */
+  .mobile-nav {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  
+  .dark .mobile-nav {
+    background: rgba(17, 24, 39, 0.95) !important;
+  }
+}
+
+/* Touch-friendly improvements */
+.touch-target {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.touch-target:active {
+  transform: scale(0.95);
+}
+
+/* Smooth scrolling for mobile */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Mobile-first responsive design */
+@media (max-width: 640px) {
+  .container {
+    padding-left: 0.75rem !important;
+    padding-right: 0.75rem !important;
+  }
+  
+  .card {
+    padding: 1rem !important;
+  }
+  
+  .post-actions {
+    gap: 0.5rem !important;
+  }
+}
+
+/* Badge dark mode improvements */
+.dark .profile-card .badge {
+  background-color: rgba(55, 65, 81, 0.8) !important;
+  color: #f9fafb !important;
+  border-color: rgba(75, 85, 99, 0.8) !important;
+}
+
+.dark .profile-card .badge:hover {
+  background-color: rgba(75, 85, 99, 0.9) !important;
+}
+
+/* Discover page dark mode optimizations */
+.discover-page {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+}
+
+.dark .discover-page {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+/* Discover page text visibility improvements */
+.dark .discover-page h1,
+.dark .discover-page .page-title {
+  color: #ffffff !important;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dark .discover-page .page-description {
+  color: #cbd5e1 !important;
+}
+
+.dark .discover-page .tab-label {
+  color: #e2e8f0 !important;
+}
+
+.dark .discover-page .tab-label[data-state="active"] {
+  color: #ffffff !important;
+  background-color: rgba(139, 92, 246, 0.2) !important;
+}
+
+.dark .discover-page .results-header {
+  color: #f1f5f9 !important;
+}
+
+.dark .discover-page .stats-text {
+  color: #cbd5e1 !important;
+}
+
+.dark .discover-page .filter-label {
+  color: #e2e8f0 !important;
+}
+
+.dark .discover-page .filter-input {
+  background-color: rgba(30, 41, 59, 0.8) !important;
+  color: #f8fafc !important;
+  border-color: rgba(71, 85, 105, 0.5) !important;
+}
+
+.dark .discover-page .filter-input::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Enhanced card grid visibility */
+.dark .discover-page .card-grid {
+  background: rgba(15, 23, 42, 0.1) !important;
+}
+
+.dark .discover-page .card-container {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(71, 85, 105, 0.3) !important;
+}
+
+/* Loading skeleton dark mode */
+.dark .discover-page .loading-skeleton {
+  background-color: rgba(51, 65, 85, 0.6) !important;
+}
+
+.dark .discover-page .loading-skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.2), transparent) !important;
+}

@@ -1,0 +1,362 @@
+/* Ultra-fast CSS optimizations for 0.5ms response time */
+
+/* Hardware acceleration for all interactive elements */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeSpeed;
+}
+
+/* Ultra-fast transitions */
+.ultra-fast {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Hardware-accelerated transforms */
+.hardware-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Ultra-fast button states */
+.btn-ultra-fast {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform, background-color;
+  transition: transform 0.05s ease-out, background-color 0.05s ease-out;
+}
+
+.btn-ultra-fast:active {
+  transform: translateZ(0) scale(0.98);
+}
+
+.btn-ultra-fast::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.05s ease-out, transform 0.05s ease-out;
+  pointer-events: none;
+}
+
+.btn-ultra-fast:hover::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Ultra-fast navigation */
+.nav-ultra-fast {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transform: translateZ(0);
+  will-change: transform, background-color;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nav-ultra-fast .nav-item {
+  position: relative;
+  transform: translateZ(0);
+  will-change: transform, background-color;
+  transition: transform 0.05s ease-out, background-color 0.05s ease-out;
+}
+
+.nav-ultra-fast .nav-item:hover {
+  transform: translateZ(0) translateY(-1px);
+}
+
+.nav-ultra-fast .nav-item:active {
+  transform: translateZ(0) translateY(0);
+}
+
+/* Ultra-fast cards */
+.card-ultra-fast {
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+  transition: transform 0.05s ease-out, box-shadow 0.05s ease-out;
+}
+
+.card-ultra-fast:hover {
+  transform: translateZ(0) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* Ultra-fast inputs */
+.input-ultra-fast {
+  transform: translateZ(0);
+  will-change: border-color, box-shadow;
+  transition: border-color 0.05s ease-out, box-shadow 0.05s ease-out;
+}
+
+.input-ultra-fast:focus {
+  transform: translateZ(0) scale(1.01);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Ultra-fast animations */
+@keyframes ultra-fast-fade-in {
+  from {
+    opacity: 0;
+    transform: translateZ(0) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateZ(0) translateY(0);
+  }
+}
+
+@keyframes ultra-fast-slide-in {
+  from {
+    transform: translateZ(0) translateX(-100%);
+  }
+  to {
+    transform: translateZ(0) translateX(0);
+  }
+}
+
+@keyframes ultra-fast-scale-in {
+  from {
+    transform: translateZ(0) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateZ(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Ultra-fast loading states */
+.loading-ultra-fast {
+  position: relative;
+  overflow: hidden;
+}
+
+.loading-ultra-fast::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: ultra-fast-shimmer 1.5s infinite;
+}
+
+@keyframes ultra-fast-shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Ultra-fast scrollbar */
+.ultra-fast-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.ultra-fast-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ultra-fast-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+  transition: background 0.05s ease-out;
+}
+
+.ultra-fast-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* Ultra-fast focus states */
+.focus-ultra-fast:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5);
+  transform: translateZ(0) scale(1.02);
+}
+
+/* Ultra-fast hover states */
+.hover-ultra-fast:hover {
+  transform: translateZ(0) translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Ultra-fast active states */
+.active-ultra-fast:active {
+  transform: translateZ(0) scale(0.98);
+}
+
+/* Ultra-fast disabled states */
+.disabled-ultra-fast:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Ultra-fast responsive breakpoints */
+@media (max-width: 640px) {
+  .ultra-fast-mobile {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .ultra-fast-tablet {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+@media (min-width: 1025px) {
+  .ultra-fast-desktop {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+}
+
+/* Ultra-fast performance optimizations */
+.ultra-fast-performance {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}
+
+/* Ultra-fast text rendering */
+.ultra-fast-text {
+  text-rendering: optimizeSpeed;
+  font-smooth: never;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+}
+
+/* Ultra-fast image loading */
+.ultra-fast-image {
+  transform: translateZ(0);
+  will-change: opacity;
+  transition: opacity 0.05s ease-out;
+}
+
+.ultra-fast-image[data-loaded="false"] {
+  opacity: 0;
+}
+
+.ultra-fast-image[data-loaded="true"] {
+  opacity: 1;
+}
+
+/* Ultra-fast list rendering */
+.ultra-fast-list {
+  contain: layout style paint;
+  content-visibility: auto;
+}
+
+.ultra-fast-list-item {
+  contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 50px;
+}
+
+/* Ultra-fast modal/dialog */
+.modal-ultra-fast {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 0.05s ease-out, transform 0.05s ease-out;
+}
+
+.modal-ultra-fast[data-state="open"] {
+  opacity: 1;
+  transform: translateZ(0) scale(1);
+}
+
+.modal-ultra-fast[data-state="closed"] {
+  opacity: 0;
+  transform: translateZ(0) scale(0.95);
+}
+
+/* Ultra-fast tooltip */
+.tooltip-ultra-fast {
+  position: absolute;
+  z-index: 1000;
+  transform: translateZ(0);
+  will-change: opacity, transform;
+  transition: opacity 0.05s ease-out, transform 0.05s ease-out;
+  pointer-events: none;
+}
+
+.tooltip-ultra-fast[data-state="open"] {
+  opacity: 1;
+  transform: translateZ(0) translateY(0);
+}
+
+.tooltip-ultra-fast[data-state="closed"] {
+  opacity: 0;
+  transform: translateZ(0) translateY(-5px);
+}
+
+/* Ultra-fast skeleton loading */
+.skeleton-ultra-fast {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: ultra-fast-skeleton 1.5s infinite;
+}
+
+@keyframes ultra-fast-skeleton {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Ultra-fast dark mode */
+@media (prefers-color-scheme: dark) {
+  .skeleton-ultra-fast {
+    background: linear-gradient(
+      90deg,
+      #2a2a2a 25%,
+      #3a3a3a 50%,
+      #2a2a2a 75%
+    );
+    background-size: 200% 100%;
+  }
+}
+
+/* Ultra-fast print styles */
+@media print {
+  .ultra-fast {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,77 @@
+project_id = "lldlumlmvfpalcliubvr"
+
+[api]
+enabled = true
+port = 54321
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+major_version = 15
+
+[db.pooler]
+enabled = false
+port = 54329
+pool_mode = "transaction"
+default_pool_size = 20
+max_client_conn = 100
+
+[realtime]
+enabled = true
+max_header_length = 4096
+
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+
+[auth]
+enabled = true
+site_url = "http://localhost:8080"
+additional_redirect_urls = ["https://localhost:8080"]
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = true
+template = {
+  confirmation = {
+    subject = "Welcome to ConnectX - Confirm Your Email",
+    content = "Welcome to ConnectX! Please confirm your email address by clicking the link below:\n\n{{ .ConfirmationURL }}\n\nIf you didn't create an account, you can safely ignore this email.\n\nBest regards,\nThe ConnectX Team"
+  },
+  recovery = {
+    subject = "Reset Your ConnectX Password",
+    content = "You requested to reset your password for ConnectX. Click the link below to reset it:\n\n{{ .ConfirmationURL }}\n\nIf you didn't request this, you can safely ignore this email.\n\nBest regards,\nThe ConnectX Team"
+  }
+}
+
+[auth.sms]
+enable_signup = true
+enable_confirmations = false
+template = "Your code is {{ .Code }} ."
+
+[studio]
+enabled = true
+port = 54326
+api_url = "http://localhost"
+
+[inbucket]
+enabled = true
+port = 54327
+
+[functions.webrtc-signaling]
+verify_jwt = false
+
+[functions.recommend-users]
+verify_jwt = true
+
+[functions.trending-now]
+verify_jwt = true
+
+[analytics]
+enabled = false
+port = 54329
+vector_port = 54330
+gcp_project_id = "analytics-12345"
+gcp_project_number = "12345"
+gcp_jwt_path = "supabase/gcloud.json"
